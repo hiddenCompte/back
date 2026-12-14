@@ -1,4 +1,3 @@
-
 package com.example.shop.common;
 
 import com.example.auth.user.User;

@@ -33,6 +33,11 @@ public class Product {
     @Column(name = "description", columnDefinition = "TEXT")
     private String description;
 
+    // Catégorie facultative (liste commune). Vérifiée par le service avant l'attribution.
+    @JdbcTypeCode(SqlTypes.BINARY)
+    @Column(name = "category_id", columnDefinition = "BINARY(16)")
+    private UUID categoryId;
+
     // ---- Prix ----
 
     @Column(name = "price_before_discount", precision = 14, scale = 3)
@@ -120,6 +125,11 @@ public class Product {
         this.active = active;
     }
 
+    /** null = produit sans catégorie. */
+    public void assignCategory(UUID categoryId) {
+        this.categoryId = categoryId;
+    }
+
     /**
      * Stock de départ, à appeler une seule fois à la création du produit
      * (le service ajoute en même temps un mouvement 'initial' dans stock_movements).
@@ -137,6 +147,7 @@ public class Product {
     public UUID getCompanyId() { return companyId; }
     public String getName() { return name; }
     public String getDescription() { return description; }
+    public UUID getCategoryId() { return categoryId; }
     public BigDecimal getPriceBeforeDiscount() { return priceBeforeDiscount; }
     public BigDecimal getPrice() { return price; }
     public BigDecimal getCost() { return cost; }
