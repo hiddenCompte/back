@@ -25,6 +25,8 @@ public class StockMovement {
     public static final String RETURN = "return";
     public static final String ADJUSTMENT = "adjustment";
     public static final String DAMAGE = "damage";
+    public static final String RESTOCK = "restock";
+
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -74,7 +76,11 @@ public class StockMovement {
     public static StockMovement initial(UUID companyId, UUID productId, int quantity) {
         return new StockMovement(companyId, productId, INITIAL, quantity, null, "Stock initial");
     }
-
+    /** Arrivage de marchandise : entrée de stock. */
+    public static StockMovement restock(UUID companyId, UUID productId, int quantity, String note) {
+        return new StockMovement(companyId, productId, RESTOCK, quantity, null,
+                note == null ? "Arrivage" : note);
+    }
     public UUID getId() { return id; }
     public UUID getCompanyId() { return companyId; }
     public UUID getProductId() { return productId; }

@@ -138,6 +138,11 @@ public class Product {
         this.stockQuantity = quantity;
     }
 
+    /** Ajoute une entrée de stock (arrivage). Le service enregistre aussi le mouvement. */
+    public void addStock(int quantity) {
+        this.stockQuantity += quantity;
+    }
+
     /** Vrai si le stock est suivi et qu'il est passé sous le seuil d'alerte. */
     public boolean isLowStock() {
         return trackStock && stockQuantity <= lowStockThreshold;

@@ -36,5 +36,8 @@
 /Users/moetezjebari/Documents/gestion_commandes/backend/src/main/java/com/example/shop/product/dto/CreateProductRequest.java
 /Users/moetezjebari/Documents/gestion_commandes/backend/src/main/java/com/example/shop/product/dto/ProductResponse.java
 /Users/moetezjebari/Documents/gestion_commandes/backend/src/main/java/com/example/shop/product/dto/UpdateProductRequest.java
+/Users/moetezjebari/Documents/gestion_commandes/backend/src/main/java/com/example/shop/stock/StockController.java
 /Users/moetezjebari/Documents/gestion_commandes/backend/src/main/java/com/example/shop/stock/StockMovement.java
 /Users/moetezjebari/Documents/gestion_commandes/backend/src/main/java/com/example/shop/stock/StockMovementRepository.java
+/Users/moetezjebari/Documents/gestion_commandes/backend/src/main/java/com/example/shop/stock/StockService.java
+/Users/moetezjebari/Documents/gestion_commandes/backend/src/main/java/com/example/shop/stock/dto/RestockRequest.java
